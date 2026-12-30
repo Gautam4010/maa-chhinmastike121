@@ -950,6 +950,81 @@ body {
   }
 }
 
+/* Floating WhatsApp & Call Slide-Out */
+.floating-actions {
+  position: fixed;
+  bottom: 1rem;
+  right: 0;
+  display: flex;
+  align-items: center;
+  z-index: 90;
+  transform: translateX(calc(100% - 28px));
+  transition: transform 0.25s ease;
+}
+
+.floating-actions.open {
+  transform: translateX(0);
+}
+
+.float-handle {
+  width: 28px;
+  height: 54px;
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  background: var(--card);
+  color: var(--amber);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.float-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem 0.45rem 0.45rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  box-shadow: -6px 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.float-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.float-btn:hover {
+  transform: scale(1.08);
+  filter: brightness(1.08);
+}
+
+.float-btn:active {
+  transform: scale(0.96);
+}
+
+.float-wa {
+  background: #22c55e;
+  color: #052e16;
+}
+
+.float-call {
+  background: var(--amber);
+  color: #0f172a;
+}
+
 /* Toast */
 .toast {
   position: fixed;

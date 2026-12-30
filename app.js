@@ -1,5 +1,7 @@
 const STORAGE_KEY = 'shakti_garage_bookings_v1';
 const GARAGE_PHONE = '917779991828';
+// Paste your Google Apps Script Web App URL below to auto-save bookings to Google Sheets
+const GOOGLE_SHEET_URL = '';
 
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
@@ -195,6 +197,17 @@ bookingForm.addEventListener('submit', (e) => {
   list.unshift(booking);
   saveBookings(list);
   renderBookings();
+
+  // Auto-save to Google Sheets (if URL is configured)
+  if (GOOGLE_SHEET_URL) {
+    fetch(GOOGLE_SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(booking)
+    }).catch(() => {});
+  }
+
   bookingForm.reset();
   gpsLink.value = '';
   gpsStatus.textContent = '';
@@ -366,7 +379,15 @@ themeToggle.addEventListener('click', () => {
 });
 applyTheme(currentTheme);
 
-// Mobile Reviews Auto-Slider
+// Floating WhatsApp & Call Slide-Out
+const floatingActions = document.getElementById('floatingActions');
+const floatToggle = document.getElementById('floatToggle');
+if (floatingActions && floatToggle) {
+  floatToggle.addEventListener('click', () => {
+    const isOpen = floatingActions.classList.toggle('open');
+    floatToggle.textContent = isOpen ? '▶' : '◀';
+  });
+}
 const reviewsGrid = document.querySelector('.reviews-grid');
 if (reviewsGrid) {
   let slideIdx = 0;

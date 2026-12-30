@@ -25,7 +25,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#services" data-i18n="nav_services">Services</a>
         <a href="#modes" data-i18n="nav_modes">Garage vs On-Site</a>
-        <a href="./gallery.html" data-i18n="nav_gallery">Gallery &amp; Reviews</a>
+        <a href="#gallery" data-i18n="nav_gallery">Gallery &amp; Reviews</a>
         <a href="#estimator" data-i18n="nav_estimate">Estimate</a>
         <a href="#book" data-i18n="nav_book">Book Now</a>
         <a href="#bookings-list" data-i18n="nav_my_bookings">My Bookings</a>
@@ -63,7 +63,7 @@
           <div class="hero-cta">
             <a href="#book" class="btn btn-primary btn-lg" data-i18n="btn_book_now">Book Service Now</a>
             <a href="#estimator" class="btn btn-secondary btn-lg" data-i18n="btn_estimate">Check Price Estimate</a>
-            <a href="./gallery.html" class="btn btn-outline btn-lg">📸 Work Gallery</a>
+            <a href="#gallery" class="btn btn-outline btn-lg">📸 Work Gallery</a>
           </div>
           <div class="stats-row">
             <div class="stat">
@@ -199,6 +199,97 @@
             </ul>
             <a href="#book" class="btn btn-primary" data-mode="On-Site Service">Request On-Site Van</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery & Reviews Section -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="eyebrow_gallery">Our Work &amp; Trust</span>
+          <h2 data-i18n="gallery_title">Garage Photo Gallery &amp; Reviews</h2>
+          <p data-i18n="gallery_sub">Dekhiye hamare garage, JCB repair aur foam car wash ki real photos.</p>
+        </div>
+
+        <div class="photo-gallery-grid">
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./images/owners-banner.jpg" alt="Maa Chhinmastike Enterprises Owners & Garage" />
+              <span class="photo-badge">Garage &amp; Owners</span>
+            </div>
+            <figcaption>
+              <strong>Maa Chhinmastike Enterprises</strong>
+              <span>Charhi, Hazaribagh, Jharkhand</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./images/jcb-hydraulic.jpg" alt="JCB Hydraulic Cylinder Repair" />
+              <span class="photo-badge amber">Hydraulic</span>
+            </div>
+            <figcaption>
+              <strong>JCB Hydraulic Cylinder Repair</strong>
+              <span>Seal Kit, Pin-Bushing &amp; Overhaul</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./images/jcb-welding.jpg" alt="JCB Loader Bucket Welding" />
+              <span class="photo-badge blue">Welding</span>
+            </div>
+            <figcaption>
+              <strong>Heavy Bucket &amp; Plate Welding</strong>
+              <span>Reinforcement &amp; Crack Repair</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./images/bucket-teeth.jpg" alt="JCB Bucket Teeth Fitting" />
+              <span class="photo-badge green">Bucket Teeth</span>
+            </div>
+            <figcaption>
+              <strong>Bucket Teeth &amp; Cutting Edge</strong>
+              <span>Gas Cutting &amp; Heavy Fitting</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./images/jcb-boom.jpg" alt="JCB Boom Line Boring & Plate" />
+              <span class="photo-badge amber">Boom Repair</span>
+            </div>
+            <figcaption>
+              <strong>JCB Boom &amp; Pin Alignment</strong>
+              <span>Precision Fitting &amp; Repair</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="section-head" style="margin-top: 2.5rem;">
+          <span class="eyebrow">Customer Trust</span>
+          <h2>What Our Customers Say</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Meri JCB construction site par band ho gayi thi. Maa Chhinmastike Garage ki van 35 minute mein pahunch gayi aur hydraulic pipe turant change kar diya!"</p>
+            <strong>— Rajesh Yadav (Contractor)</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Car foam wash aur underbody cleaning bahut badhiya karte hain. Rate bhi bilkul sahi hai aur staff ka behavior bhi mast hai."</p>
+            <strong>— Amit Kumar (Car Owner)</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Tractor aur pickup dono ki servicing yahin karwata hoon. Genuine parts aur time par delivery milti hai."</p>
+            <strong>— Suresh Mahto (Fleet Owner)</strong>
+          </article>
         </div>
       </div>
     </section>
@@ -397,6 +488,19 @@
       <p id="pwaStatus" class="pwa-status">Checking offline readiness...</p>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp & Call Slide-Out Drawer -->
+  <div class="floating-actions" id="floatingActions">
+    <button type="button" class="float-handle" id="floatToggle" aria-label="Quick Contact">◀</button>
+    <div class="float-panel">
+      <a href="https://wa.me/917779991828?text=Namaste%20Maa%20Chhinmastike%20Garage!%20Mujhe%20service%20chahiye." target="_blank" rel="noopener" class="float-btn float-wa" aria-label="Chat on WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.03 2a10 10 0 0 0-8.62 15.05L2 22l5.08-1.33A10 10 0 1 0 12.03 2zm5.82 14.12c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.3-5.07-4.5-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.4-.44.53-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.13.08.73-.16 1.41z"/></svg>
+      </a>
+      <a href="tel:+917779991828" class="float-btn float-call" aria-label="Call Garage" title="Call Now">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+      </a>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
