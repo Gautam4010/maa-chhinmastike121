@@ -275,7 +275,7 @@
           <h2>What Our Customers Say</h2>
         </div>
 
-        <div class="reviews-grid">
+        <div class="reviews-grid" id="reviewsGrid">
           <article class="review-card">
             <div class="stars">★★★★★</div>
             <p>"Meri JCB construction site par band ho gayi thi. Maa Chhinmastike Garage ki van 35 minute mein pahunch gayi aur hydraulic pipe turant change kar diya!"</p>
@@ -292,6 +292,35 @@
             <strong>— Suresh Mahto (Fleet Owner)</strong>
           </article>
         </div>
+
+        <form id="reviewForm" class="booking-form" style="margin-top: 1.5rem; max-width: 680px; margin-inline: auto;">
+          <h3 style="font-size: 1.05rem;">✍️ Apna Review Likhein</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="revName">Aapka Naam *</label>
+              <input type="text" id="revName" required placeholder="e.g. Vikash Kumar" />
+            </div>
+            <div class="form-group">
+              <label for="revRole">Vehicle / Kaam</label>
+              <input type="text" id="revRole" placeholder="e.g. JCB Owner / Car Owner" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="revStars">Rating *</label>
+              <select id="revStars">
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="revText">Aapka Anubhav *</label>
+              <input type="text" id="revText" required placeholder="Service kaisi lagi?" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Submit Review</button>
+        </form>
       </div>
     </section>
 

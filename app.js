@@ -401,3 +401,46 @@ if (reviewsGrid) {
     });
   }, 3500);
 }
+
+// Customer Reviews (Google Sheets + Local)
+const reviewForm = document.getElementById('reviewForm');
+function appendReviewCard(r) {
+  if (!reviewsGrid) return;
+  const stars = '★'.repeat(Math.min(5, Math.max(1, Number(r.stars) || 5)));
+  const card = document.createElement('article');
+  card.className = 'review-card';
+  card.innerHTML = `<div class="stars">${stars}</div><p>"${r.text}"</p><strong>— ${r.name} (${r.role || 'Customer'})</strong>`;
+  reviewsGrid.prepend(card);
+}
+
+if (reviewsGrid && GOOGLE_SHEET_URL) {
+  fetch(`${GOOGLE_SHEET_URL}?type=reviews`)
+    .then((res) => res.json())
+    .then((data) => {
+      (data.reviews || []).forEach(appendReviewCard);
+    })
+    .catch(() => {});
+}
+
+if (reviewForm) {
+  reviewForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const rev = {
+      action: 'addReview',
+      name: document.getElementById('revName').value.trim(),
+      role: document.getElementById('revRole').value.trim() || 'Customer',
+      stars: document.getElementById('revStars').value,
+      text: document.getElementById('revText').value.trim()
+    };
+    appendReviewCard(rev);
+    reviewForm.reset();
+    showToast('Aapka review add ho gaya! Shukriya!');
+    if (GOOGLE_SHEET_URL) {
+      fetch(GOOGLE_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify(rev)
+      }).catch(() => {});
+    }
+  });
+}

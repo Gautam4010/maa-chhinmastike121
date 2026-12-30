@@ -1,6 +1,29 @@
 // Paste this inside Google Sheets -> Extensions -> Apps Script
-function doGet() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (e && e.parameter && e.parameter.type === 'reviews') {
+    var revSheet = ss.getSheetByName('Reviews');
+    if (!revSheet || revSheet.getLastRow() <= 1) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ reviews: [] }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    var revRows = revSheet.getDataRange().getValues();
+    var reviews = [];
+    for (var j = 1; j < revRows.length; j++) {
+      reviews.push({
+        name: revRows[j][1],
+        role: revRows[j][2],
+        stars: revRows[j][3],
+        text: revRows[j][4]
+      });
+    }
+    return ContentService
+      .createTextOutput(JSON.stringify({ reviews: reviews.reverse() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var sheet = ss.getActiveSheet();
   var rows = sheet.getDataRange().getValues();
   if (rows.length <= 1) {
     return ContentService
@@ -33,8 +56,28 @@ function doGet() {
 }
 
 function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
   var data = JSON.parse(e.postData.contents);
+
+  // Save a new customer review
+  if (data.action === 'addReview') {
+    var revSheet = ss.getSheetByName('Reviews') || ss.insertSheet('Reviews');
+    if (revSheet.getLastRow() === 0) {
+      revSheet.appendRow(['Timestamp', 'Name', 'Role', 'Stars', 'Review']);
+    }
+    revSheet.appendRow([
+      new Date(),
+      data.name || 'Customer',
+      data.role || 'Verified Customer',
+      Number(data.stars) || 5,
+      data.text || ''
+    ]);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'review_saved' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var sheet = ss.getActiveSheet();
 
   // Update status of an existing booking
   if (data.action === 'updateStatus' && data.id) {
