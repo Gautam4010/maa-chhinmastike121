@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f59e0b" />
+  <title>Admin Dashboard | Maa Chhinmastike Garage</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .pin-box {
+      width: min(360px, 92%);
+      margin: 3rem auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      display: grid;
+      gap: 1rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    }
+    .pin-input {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-align: center;
+      font-size: 1.4rem;
+      letter-spacing: 0.4em;
+      font-weight: 800;
+      outline: none;
+    }
+    .pin-input:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--amber);
+    }
+    .stat-card span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .status-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .status-btn {
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status-btn.active-pending { background: rgba(245, 158, 11, 0.2); color: var(--amber); border-color: var(--amber); }
+    .status-btn.active-working { background: rgba(56, 189, 248, 0.2); color: var(--blue); border-color: var(--blue); }
+    .status-btn.active-completed { background: rgba(34, 197, 94, 0.2); color: var(--green); border-color: var(--green); }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icons/icon.svg" alt="Logo" class="brand-logo" />
+        <div>
+          <span class="brand-title">Admin Dashboard</span>
+          <span class="brand-sub">Maa Chhinmastike Garage</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="./index.html" class="btn btn-secondary btn-sm">← Back to Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 2rem 0 4rem;">
+    <!-- PIN Lock Screen -->
+    <section id="pinSection" class="pin-box">
+      <h3>🔐 Admin Login</h3>
+      <p style="font-size: 0.88rem; color: var(--muted);">Bookings manage karne ke liye 4-digit PIN dalein</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <button id="pinBtn" class="btn btn-primary btn-block" type="button">Unlock Dashboard</button>
+      <small id="pinError" style="color: #ef4444;"></small>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section id="dashSection" class="hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <h2>📋 All Bookings</h2>
+        <button id="refreshBtn" class="btn btn-outline btn-sm" type="button">🔄 Refresh</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card"><strong id="stTotal">0</strong><span>Total</span></div>
+        <div class="stat-card"><strong id="stPending">0</strong><span>Pending</span></div>
+        <div class="stat-card"><strong id="stWorking">0</strong><span>Working</span></div>
+        <div class="stat-card"><strong id="stCompleted">0</strong><span>Completed</span></div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="btn btn-secondary btn-sm filter-btn" data-filter="All">All</button>
+        <button class="btn btn-secondary btn-sm filter-btn" data-filter="Pending">Pending</button>
+        <button class="btn btn-secondary btn-sm filter-btn" data-filter="Working">Working</button>
+        <button class="btn btn-secondary btn-sm filter-btn" data-filter="Completed">Completed</button>
+      </div>
+
+      <div id="adminBookings" class="bookings-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const ADMIN_PIN = '1234';
+    const STORAGE_KEY = 'shakti_garage_bookings_v1';
+    // Paste the same Google Apps Script Web App URL here when ready:
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxZs8D22IxU-b_V0djVmMIyLQzU9q035ll4xivFqGijcB0shKevX9PgFQejJMgktenVQw/exec';
+
+    const pinSection = document.getElementById('pinSection');
+    const dashSection = document.getElementById('dashSection');
+    const pinInput = document.getElementById('pinInput');
+    const pinBtn = document.getElementById('pinBtn');
+    const pinError = document.getElementById('pinError');
+    const adminBookings = document.getElementById('adminBookings');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const toast = document.getElementById('toast');
+
+    let allBookings = [];
+    let currentFilter = 'All';
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function unlock() {
+      if (pinInput.value === ADMIN_PIN) {
+        pinSection.classList.add('hidden');
+        dashSection.classList.remove('hidden');
+        loadBookings();
+      } else {
+        pinError.textContent = 'Galat PIN! Dobara try karein.';
+      }
+    }
+
+    pinBtn.addEventListener('click', unlock);
+    pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+
+    async function loadBookings() {
+      if (GOOGLE_SHEET_URL) {
+        try {
+          const res = await fetch(GOOGLE_SHEET_URL);
+          const data = await res.json();
+          allBookings = data.bookings || [];
+        } catch {
+          showToast('Sheet se load nahi ho paya, local data dikha rahe hain.');
+          allBookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        }
+      } else {
+        allBookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      }
+      renderDashboard();
+    }
+
+    async function updateStatus(id, newStatus) {
+      allBookings = allBookings.map((b) => (b.id === id ? { ...b, status: newStatus } : b));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allBookings));
+      renderDashboard();
+      showToast(`Booking ${id} -> ${newStatus}`);
+
+      if (GOOGLE_SHEET_URL) {
+        fetch(GOOGLE_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'updateStatus', id, status: newStatus })
+        }).catch(() => {});
+      }
+    }
+
+    window.updateStatus = updateStatus;
+
+    function renderDashboard() {
+      const pending = allBookings.filter((b) => (b.status || 'Pending') === 'Pending').length;
+      const working = allBookings.filter((b) => b.status === 'Working').length;
+      const completed = allBookings.filter((b) => b.status === 'Completed').length;
+
+      document.getElementById('stTotal').textContent = allBookings.length;
+      document.getElementById('stPending').textContent = pending;
+      document.getElementById('stWorking').textContent = working;
+      document.getElementById('stCompleted').textContent = completed;
+
+      const filtered = currentFilter === 'All'
+        ? allBookings
+        : allBookings.filter((b) => (b.status || 'Pending') === currentFilter);
+
+      if (filtered.length === 0) {
+        adminBookings.innerHTML = '<p style="color: var(--muted);">Koi booking nahi mili.</p>';
+        return;
+      }
+
+      adminBookings.innerHTML = filtered.map((b) => {
+        const st = b.status || 'Pending';
+        return `
+          <article class="booking-item">
+            <div class="booking-item-head">
+              <span class="booking-id">#${b.id}</span>
+              <span class="badge ${b.mode === 'On-Site Service' ? 'badge-green' : 'badge-amber'}">${b.mode}</span>
+            </div>
+            <strong>${b.vehicle} — ${b.service}</strong>
+            <p style="font-size: 0.86rem; color: var(--muted);">
+              👤 ${b.name} (<a href="tel:${b.phone}" style="color: var(--amber);">${b.phone}</a>)<br/>
+              📅 ${b.date}${b.address ? `<br/>📍 ${b.address}` : ''}${b.gps ? `<br/>🗺️ <a href="${b.gps}" target="_blank" style="color: var(--blue);">GPS Map</a>` : ''}
+            </p>
+            <div class="status-btns">
+              <button class="status-btn ${st === 'Pending' ? 'active-pending' : ''}" onclick="updateStatus('${b.id}', 'Pending')">Pending</button>
+              <button class="status-btn ${st === 'Working' ? 'active-working' : ''}" onclick="updateStatus('${b.id}', 'Working')">Working</button>
+              <button class="status-btn ${st === 'Completed' ? 'active-completed' : ''}" onclick="updateStatus('${b.id}', 'Completed')">Completed</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        renderDashboard();
+      });
+    });
+
+    refreshBtn.addEventListener('click', loadBookings);
+  </script>
+</body>
+</html>

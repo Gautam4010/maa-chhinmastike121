@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'shakti_garage_bookings_v1';
 const GARAGE_PHONE = '917779991828';
 // Paste your Google Apps Script Web App URL below to auto-save bookings to Google Sheets
-const GOOGLE_SHEET_URL = '';
+const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxZs8D22IxU-b_V0djVmMIyLQzU9q035ll4xivFqGijcB0shKevX9PgFQejJMgktenVQw/exec';
 
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
@@ -203,7 +203,6 @@ bookingForm.addEventListener('submit', (e) => {
     fetch(GOOGLE_SHEET_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(booking)
     }).catch(() => {});
   }
