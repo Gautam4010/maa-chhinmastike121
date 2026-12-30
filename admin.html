@@ -135,6 +135,38 @@
       </div>
 
       <div id="adminBookings" class="bookings-grid"></div>
+
+      <!-- Upload Gallery Photo -->
+      <div class="booking-form" style="margin-top: 2rem; max-width: 600px;">
+        <h3>📸 Add Photo to Gallery</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="galTitle">Photo Title *</label>
+            <input type="text" id="galTitle" placeholder="e.g. JCB Engine Overhaul" />
+          </div>
+          <div class="form-group">
+            <label for="galBadge">Category</label>
+            <select id="galBadge">
+              <option value="JCB Repair">JCB Repair</option>
+              <option value="Foam Wash">Foam Wash</option>
+              <option value="Welding">Welding</option>
+              <option value="On-Site">On-Site</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="galFile">Select Photo *</label>
+          <input type="file" id="galFile" accept="image/*" />
+        </div>
+        <button id="galUploadBtn" class="btn btn-primary" type="button">Upload Photo</button>
+        <small id="galStatus" style="color: var(--muted);"></small>
+      </div>
+
+      <!-- Manage Uploaded Gallery Photos -->
+      <div style="margin-top: 2rem;">
+        <h3 style="margin-bottom: 1rem;">🖼️ Uploaded Gallery Photos</h3>
+        <div id="adminGalleryList" class="bookings-grid"></div>
+      </div>
     </section>
   </main>
 
@@ -261,6 +293,105 @@
     });
 
     refreshBtn.addEventListener('click', loadBookings);
+
+    // Gallery Photo Upload
+    const GALLERY_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxBcHtuu5G9eU4IcSAsqQqeQ93ePOWcJKSnvyHgoJrQRbgj9XOzs7MEyOl7fSbQqswadw/exec';
+    const galUploadBtn = document.getElementById('galUploadBtn');
+    const galStatus = document.getElementById('galStatus');
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    galUploadBtn.addEventListener('click', async () => {
+      const file = document.getElementById('galFile').files[0];
+      const title = document.getElementById('galTitle').value.trim();
+      const badge = document.getElementById('galBadge').value;
+      if (!file || !title) {
+        showToast('Photo aur Title dono bharein!');
+        return;
+      }
+      galUploadBtn.disabled = true;
+      galStatus.textContent = 'Uploading to Google Drive...';
+      try {
+        const base64 = await compressImage(file);
+        await fetch(GALLERY_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: JSON.stringify({
+            image: base64,
+            mimeType: 'image/jpeg',
+            fileName: file.name,
+            title,
+            badge
+          })
+        });
+        galStatus.textContent = '✓ Photo uploaded! Home page par dikhegi.';
+        document.getElementById('galTitle').value = '';
+        document.getElementById('galFile').value = '';
+        showToast('Gallery photo upload ho gayi!');
+        setTimeout(loadAdminGallery, 1200);
+      } catch {
+        galStatus.textContent = 'Upload fail ho gaya, dobara try karein.';
+      }
+      galUploadBtn.disabled = false;
+    });
+
+    const adminGalleryList = document.getElementById('adminGalleryList');
+    async function loadAdminGallery() {
+      try {
+        const res = await fetch(GALLERY_SHEET_URL);
+        const data = await res.json();
+        const photos = data.photos || [];
+        if (photos.length === 0) {
+          adminGalleryList.innerHTML = '<p style="color: var(--muted);">Abhi koi uploaded photo nahi hai.</p>';
+          return;
+        }
+        adminGalleryList.innerHTML = photos.map((p) => {
+          const m = (p.url || '').match(/[?&]id=([^&]+)/);
+          const thumb = m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400` : p.url;
+          return `
+            <article class="booking-item">
+              <img src="${thumb}" alt="${p.title}" referrerpolicy="no-referrer" style="width:100%; height:130px; object-fit:cover; border-radius:8px;" />
+              <strong>${p.title}</strong>
+              <span class="badge badge-amber" style="width:fit-content;">${p.badge || 'Garage'}</span>
+              <button class="btn btn-secondary btn-sm" type="button" onclick="deleteGalleryPhoto('${p.url}')">🗑️ Delete Photo</button>
+            </article>
+          `;
+        }).join('');
+      } catch {
+        adminGalleryList.innerHTML = '<p style="color: var(--muted);">Gallery load nahi ho payi.</p>';
+      }
+    }
+
+    window.deleteGalleryPhoto = async function (url) {
+      showToast('Deleting photo...');
+      await fetch(GALLERY_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({ action: 'deletePhoto', url })
+      }).catch(() => {});
+      setTimeout(loadAdminGallery, 1200);
+      showToast('Photo delete ho gayi!');
+    };
+
+    loadAdminGallery();
   </script>
 </body>
 </html>

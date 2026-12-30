@@ -2,6 +2,7 @@ const STORAGE_KEY = 'shakti_garage_bookings_v1';
 const GARAGE_PHONE = '917779991828';
 // Paste your Google Apps Script Web App URL below to auto-save bookings to Google Sheets
 const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxZs8D22IxU-b_V0djVmMIyLQzU9q035ll4xivFqGijcB0shKevX9PgFQejJMgktenVQw/exec';
+const GALLERY_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxBcHtuu5G9eU4IcSAsqQqeQ93ePOWcJKSnvyHgoJrQRbgj9XOzs7MEyOl7fSbQqswadw/exec';
 
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
@@ -443,4 +444,34 @@ if (reviewForm) {
       }).catch(() => {});
     }
   });
+}
+
+// Live Gallery Photos from Google Sheet
+const photoGalleryGrid = document.querySelector('.photo-gallery-grid');
+if (photoGalleryGrid && GALLERY_SHEET_URL) {
+  fetch(GALLERY_SHEET_URL)
+    .then((res) => res.json())
+    .then((data) => {
+      (data.photos || []).forEach((p) => {
+        let imgSrc = p.url || '';
+        const idMatch = imgSrc.match(/[?&]id=([^&]+)/);
+        if (idMatch) {
+          imgSrc = `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w1000`;
+        }
+        const fig = document.createElement('figure');
+        fig.className = 'photo-card';
+        fig.innerHTML = `
+          <div class="photo-frame">
+            <img src="${imgSrc}" alt="${p.title}" loading="lazy" referrerpolicy="no-referrer" />
+            <span class="photo-badge amber">${p.badge || 'Garage'}</span>
+          </div>
+          <figcaption>
+            <strong>${p.title}</strong>
+            <span>Maa Chhinmastike Garage</span>
+          </figcaption>
+        `;
+        photoGalleryGrid.prepend(fig);
+      });
+    })
+    .catch(() => {});
 }
