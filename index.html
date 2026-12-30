@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f59e0b" />
+  <meta name="description" content="Maa Chhinmastike JCB & Auto Garage - JCB repairing, car washing, garage workshop and 24x7 on-site breakdown service." />
+  <title>Maa Chhinmastike JCB &amp; Auto Garage | Repair, Car Wash &amp; On-Site</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="./icons/icon.svg" alt="Maa Chhinmastike Garage Logo" class="brand-logo" />
+        <div>
+          <span class="brand-title">Maa Chhinmastike</span>
+          <span class="brand-sub">JCB • Car Wash • On-Site</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#modes" data-i18n="nav_modes">Garage vs On-Site</a>
+        <a href="#gallery" data-i18n="nav_gallery">Gallery &amp; Reviews</a>
+        <a href="#estimator" data-i18n="nav_estimate">Estimate</a>
+        <a href="#book" data-i18n="nav_book">Book Now</a>
+        <a href="#bookings-list" data-i18n="nav_my_bookings">My Bookings</a>
+        <div class="nav-menu-controls">
+          <button id="langToggle" class="btn btn-secondary btn-sm" type="button">🌐 हिं / EN</button>
+          <button id="themeToggle" class="btn btn-secondary btn-sm" type="button">☀️ Light Mode</button>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="installBtn" class="btn btn-outline hidden" type="button">Install App</button>
+        <a href="tel:+917779991828" class="btn btn-primary" data-i18n="btn_call">Call Now</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge-row">
+            <span class="badge badge-amber">🚜 JCB &amp; Heavy Vehicle Specialist</span>
+            <span class="badge badge-blue">🚿 Foam Car Wash</span>
+            <span class="badge badge-green">🚐 24x7 On-Site Van</span>
+          </div>
+          <h1 data-i18n="hero_title">
+            JCB Repair, Car Wash &amp; <span class="highlight">On-Site Service</span> — Ek Hi Jagah!
+          </h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Chahe aap <strong>Garage aake</strong> apni gaadi banwayein ya <strong>Site par mechanic</strong> bulayein —
+            Maa Chhinmastike Garage aapko JCB, Tractor, Car aur Commercial vehicles ke liye fast aur bharosemand service deta hai.
+          </p>
+          <div class="hero-cta">
+            <a href="#book" class="btn btn-primary btn-lg" data-i18n="btn_book_now">Book Service Now</a>
+            <a href="#estimator" class="btn btn-secondary btn-lg" data-i18n="btn_estimate">Check Price Estimate</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat">
+              <strong>12+ Years</strong>
+              <span data-i18n="stat_exp">JCB &amp; Auto Experience</span>
+            </div>
+            <div class="stat">
+              <strong>30 Min</strong>
+              <span data-i18n="stat_dispatch">On-Site Dispatch</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span data-i18n="stat_parts">Genuine Spare Parts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="status-pill">
+            <span class="dot"></span> Open Today: 7:00 AM – 9:00 PM (24x7 On-Site)
+          </div>
+          <h3 data-i18n="quick_highlights">Quick Service Highlights</h3>
+          <ul class="highlight-list">
+            <li>
+              <span class="icon">🔧</span>
+              <div>
+                <strong>JCB Hydraulic &amp; Engine</strong>
+                <p>Pump, cylinder seal, bucket welding &amp; full overhaul</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon">🫧</span>
+              <div>
+                <strong>High-Pressure Foam Wash</strong>
+                <p>Car, SUV, Tractor &amp; JCB deep cleaning + interior vacuum</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon">📍</span>
+              <div>
+                <strong>Garage + On-Site Both</strong>
+                <p>Workshop visit karein ya site par mechanic van bulayein</p>
+              </div>
+            </li>
+          </ul>
+          <a href="tel:+917779991828" class="btn btn-primary btn-block">📞 Emergency Breakdown: +91 77799 91828</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="eyebrow_services">Hamari Services</span>
+          <h2 data-i18n="services_title">Complete Repair &amp; Washing Solutions</h2>
+          <p data-i18n="services_sub">Har tarah ki heavy machinery aur personal vehicles ke liye ek hi bharosemand garage.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon amber">🚜</div>
+            <h3>JCB &amp; Heavy Vehicle Repair</h3>
+            <p>3DX, 4DX, Excavator aur Loader ke liye complete mechanical aur hydraulic solution.</p>
+            <ul>
+              <li>Hydraulic pump, valve &amp; cylinder seal kit</li>
+              <li>Engine overhaul &amp; transmission repair</li>
+              <li>Bucket teeth, pin-bushing &amp; welding</li>
+              <li>Starter, alternator &amp; wiring check</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon blue">🚿</div>
+            <h3>Car, SUV &amp; Bike Washing</h3>
+            <p>High-pressure jet aur snow-foam wash jo aapki gaadi ko bilkul naya jaisa chamka de.</p>
+            <ul>
+              <li>Snow foam exterior wash &amp; wax polish</li>
+              <li>Underbody chassis mud &amp; rust cleaning</li>
+              <li>Interior vacuuming &amp; dashboard shine</li>
+              <li>JCB &amp; Tractor heavy mud wash</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon green">🛠️</div>
+            <h3>Car, Tractor &amp; Pickup Service</h3>
+            <p>Regular servicing se lekar major breakdown tak sab kuch genuine parts ke saath.</p>
+            <ul>
+              <li>Engine oil, filter &amp; coolant change</li>
+              <li>Brake pad, clutch plate &amp; suspension</li>
+              <li>Battery check, jumpstart &amp; AC service</li>
+              <li>Wheel alignment &amp; general checkup</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Modes: Garage vs On-Site -->
+    <section id="modes" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">2 Ways To Get Service</span>
+          <h2 data-i18n="modes_title">Garage Aayein Ya Site Par Bulayein</h2>
+          <p data-i18n="modes_sub">Aapki suvidha ke hisaab se dono options available hain.</p>
+        </div>
+
+        <div class="modes-grid">
+          <div class="mode-card">
+            <div class="mode-tag">Option 1 • Workshop Visit</div>
+            <h3>🏭 Garage Aake Banwayein</h3>
+            <p>Hamare main garage par aayein jahan heavy hydraulic lift, welding bay aur foam washing station available hai.</p>
+            <ul>
+              <li>Complete diagnostic &amp; full engine work</li>
+              <li>Dedicated Car &amp; JCB Washing Bay</li>
+              <li>Customer waiting area &amp; transparent billing</li>
+            </ul>
+            <a href="#book" class="btn btn-outline" data-mode="Garage Visit">Book Garage Visit</a>
+          </div>
+
+          <div class="mode-card featured">
+            <div class="mode-tag">Option 2 • Mobile Van</div>
+            <h3>🚐 On-Site Service (Aapke Site Par)</h3>
+            <p>Agar JCB ya gaadi construction site, khet ya highway par kharab ho gayi hai, toh hamari mobile van turant pahuchegi.</p>
+            <ul>
+              <li>30–45 min mein mechanic dispatch</li>
+              <li>Hydraulic hose, oil &amp; electrical on-spot fix</li>
+              <li>Battery jumpstart &amp; emergency towing help</li>
+            </ul>
+            <a href="#book" class="btn btn-primary" data-mode="On-Site Service">Request On-Site Van</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / After Gallery & Customer Reviews -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="eyebrow_gallery">Our Work &amp; Trust</span>
+          <h2 data-i18n="gallery_title">Before / After Gallery &amp; Reviews</h2>
+          <p data-i18n="gallery_sub">Dekhiye hamare kaam ki quality aur khush customers ke reviews.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <div class="ba-split">
+              <div class="ba-box before">
+                <span class="ba-tag">BEFORE</span>
+                <div class="ba-emoji">🚜💨</div>
+                <p>Muddy JCB &amp; Hydraulic Leak</p>
+              </div>
+              <div class="ba-box after">
+                <span class="ba-tag">AFTER</span>
+                <div class="ba-emoji">✨🚜</div>
+                <p>Seal Replaced + Pressure Wash</p>
+              </div>
+            </div>
+            <div class="gallery-caption">
+              <strong>JCB 3DX Hydraulic Overhaul &amp; Wash</strong>
+              <span>Completed in 4 Hours • Site &amp; Garage</span>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="ba-split">
+              <div class="ba-box before">
+                <span class="ba-tag">BEFORE</span>
+                <div class="ba-emoji">🚙🌫️</div>
+                <p>Dusty SUV &amp; Muddy Chassis</p>
+              </div>
+              <div class="ba-box after">
+                <span class="ba-tag">AFTER</span>
+                <div class="ba-emoji">🫧🚘</div>
+                <p>Snow Foam + Interior Shine</p>
+              </div>
+            </div>
+            <div class="gallery-caption">
+              <strong>Scorpio / SUV Deep Foam Wash</strong>
+              <span>Completed in 45 Mins • Washing Bay</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Meri JCB construction site par band ho gayi thi. Maa Chhinmastike Garage ki van 35 minute mein pahunch gayi aur hydraulic pipe turant change kar diya!"</p>
+            <strong>— Rajesh Yadav (Contractor)</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Car foam wash aur underbody cleaning bahut badhiya karte hain. Rate bhi bilkul sahi hai aur staff ka behavior bhi mast hai."</p>
+            <strong>— Amit Kumar (Car Owner)</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Tractor aur pickup dono ki servicing yahin karwata hoon. Genuine parts aur time par delivery milti hai."</p>
+            <strong>— Suresh Mahto (Fleet Owner)</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instant Price & Time Estimator -->
+    <section id="estimator" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Instant Quote</span>
+          <h2 data-i18n="est_title">Service Price &amp; Time Estimator</h2>
+          <p data-i18n="est_sub">Apni gaadi aur service select karein aur turant andaza (estimate) dekhein.</p>
+        </div>
+
+        <div class="estimator-box">
+          <div class="estimator-controls">
+            <div class="form-group">
+              <label for="estVehicle">Vehicle Type</label>
+              <select id="estVehicle">
+                <option value="jcb">JCB / Heavy Machine</option>
+                <option value="car">Car / SUV</option>
+                <option value="tractor">Tractor / Pickup</option>
+                <option value="bike">Bike / Scooter</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="estService">Service Type</label>
+              <select id="estService">
+                <option value="wash">Foam Washing &amp; Cleaning</option>
+                <option value="general">General Servicing &amp; Oil</option>
+                <option value="repair">Major Repair / Hydraulic</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="estMode">Service Mode</label>
+              <select id="estMode">
+                <option value="garage">Garage Visit</option>
+                <option value="onsite">On-Site Service (+Visit Charge)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="estimator-result">
+            <div>
+              <span class="res-label">Estimated Cost</span>
+              <strong id="estPrice" class="res-value">₹1,200 – ₹2,500</strong>
+            </div>
+            <div>
+              <span class="res-label">Estimated Time</span>
+              <strong id="estTime" class="res-value">1 – 2 Hours</strong>
+            </div>
+            <button id="applyEstimateBtn" type="button" class="btn btn-primary" data-i18n="btn_apply_est">Book With This Selection</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="book" class="section">
+      <div class="container booking-layout">
+        <div class="booking-info">
+          <span class="eyebrow">Easy Booking</span>
+          <h2 data-i18n="book_title">Apni Service Book Karein</h2>
+          <p data-i18n="book_sub">Form bharein — aapki booking turant save ho jayegi aur aap 1-click mein WhatsApp par bhi details bhej sakte hain.</p>
+          <div class="contact-box">
+            <p><strong>🏭 Garage:</strong> Maa Chhinmastike JCB &amp; Auto Garage</p>
+            <p><strong>📍 Address:</strong> Main Highway Road, Near Transport Nagar</p>
+            <p><strong>📞 Phone / WhatsApp:</strong> +91 77799 91828</p>
+            <p><strong>⏰ Timing:</strong> 7:00 AM – 9:00 PM (On-Site 24x7)</p>
+            <a href="https://share.google/hHHrhMaSuXnB9jWEr" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top: 0.4rem;">
+              🗺️ Get Directions (Google Maps)
+            </a>
+          </div>
+          <div class="map-embed">
+            <iframe
+              title="Maa Chhinmastike Garage Location"
+              src="https://maps.google.com/maps?q=Maa+Chhinmastike+JCB+Auto+Garage&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custName">Aapka Naam *</label>
+              <input type="text" id="custName" required placeholder="e.g. Ramesh Kumar" />
+            </div>
+            <div class="form-group">
+              <label for="custPhone">Mobile Number *</label>
+              <input type="tel" id="custPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vehType">Vehicle Type *</label>
+              <select id="vehType" required>
+                <option value="JCB / Heavy Machine">JCB / Heavy Machine</option>
+                <option value="Car / SUV">Car / SUV</option>
+                <option value="Tractor / Pickup">Tractor / Pickup</option>
+                <option value="Bike / Scooter">Bike / Scooter</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="svcType">Service Required *</label>
+              <select id="svcType" required>
+                <option value="JCB Hydraulic / Engine Repair">JCB Hydraulic / Engine Repair</option>
+                <option value="Foam Car / Vehicle Wash">Foam Car / Vehicle Wash</option>
+                <option value="General Servicing">General Servicing</option>
+                <option value="Emergency Breakdown">Emergency Breakdown</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="svcMode">Service Mode *</label>
+              <select id="svcMode" required>
+                <option value="Garage Visit">Garage Visit (Workshop)</option>
+                <option value="On-Site Service">On-Site Service (Site Par)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="svcDate">Preferred Date *</label>
+              <input type="date" id="svcDate" required />
+            </div>
+          </div>
+
+          <div class="form-group" id="siteLocationGroup">
+            <div class="label-row">
+              <label for="siteAddress">Site Location / Address (On-Site ke liye)</label>
+              <button type="button" id="gpsBtn" class="btn btn-outline btn-sm">📍 Use My Current Location</button>
+            </div>
+            <input type="text" id="siteAddress" placeholder="Village / Highway / Construction site landmark" />
+            <input type="hidden" id="gpsLink" />
+            <small id="gpsStatus" class="gps-status"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="issueNotes">Problem / Special Request</label>
+            <textarea id="issueNotes" rows="3" placeholder="e.g. Hydraulic pipe leak ho raha hai / Full foam wash chahiye"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="btn_confirm">Confirm Booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Saved Bookings Section (Works Offline too!) -->
+    <section id="bookings-list" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Offline Ready</span>
+          <h2 data-i18n="my_bookings_title">My Recent Bookings</h2>
+          <p data-i18n="my_bookings_sub">Aapki sabhi bookings yahan device par save rehti hain (bina internet ke bhi dekh sakte hain).</p>
+        </div>
+        <div id="bookingsContainer" class="bookings-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Maa Chhinmastike JCB &amp; Auto Garage. All rights reserved.</p>
+      <p id="pwaStatus" class="pwa-status">Checking offline readiness...</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

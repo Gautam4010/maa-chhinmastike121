@@ -1,0 +1,18 @@
+{
+  "name": "Maa Chhinmastike JCB & Auto Garage",
+  "short_name": "Maa Chhinmastike",
+  "description": "Maa Chhinmastike JCB & Auto Garage - JCB repairing, car washing, garage workshop & 24x7 on-site breakdown service.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#f59e0b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
