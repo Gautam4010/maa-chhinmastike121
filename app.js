@@ -365,3 +365,19 @@ themeToggle.addEventListener('click', () => {
   applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
 });
 applyTheme(currentTheme);
+
+// Mobile Reviews Auto-Slider
+const reviewsGrid = document.querySelector('.reviews-grid');
+if (reviewsGrid) {
+  let slideIdx = 0;
+  setInterval(() => {
+    if (window.innerWidth > 560) return;
+    const cards = reviewsGrid.querySelectorAll('.review-card');
+    if (cards.length < 2) return;
+    slideIdx = (slideIdx + 1) % cards.length;
+    reviewsGrid.scrollTo({
+      left: cards[slideIdx].offsetLeft - reviewsGrid.offsetLeft,
+      behavior: 'smooth'
+    });
+  }, 3500);
+}
